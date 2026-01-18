@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Pretty /api/* paths to functions
+[[redirects]]
+  from = "/api/books"
+  to = "/.netlify/functions/books-get"
+  status = 200
+
+[[redirects]]
+  from = "/api/books/upsert"
+  to = "/.netlify/functions/books-upsert"
+  status = 200
+
+[[redirects]]
+  from = "/api/books/delete"
+  to = "/.netlify/functions/books-delete"
+  status = 200
+
+[[redirects]]
+  from = "/api/recommend"
+  to = "/.netlify/functions/recommend"
+  status = 200
