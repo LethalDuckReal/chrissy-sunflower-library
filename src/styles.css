@@ -589,3 +589,106 @@ button, input, select, textarea{ font:inherit; }
   .giftHero{ grid-template-columns: 1fr; }
   .giftCard{ padding: 16px; }
 }
+/* ===========================
+   MOBILE FIXES (iOS Safari)
+   =========================== */
+
+/* Use iOS safe areas (notch + bottom bar) */
+.giftWrap {
+  padding-top: calc(18px + env(safe-area-inset-top));
+  padding-right: calc(18px + env(safe-area-inset-right));
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  padding-left: calc(18px + env(safe-area-inset-left));
+}
+
+/* Make the intro card fit and scroll nicely on small screens */
+.giftCard {
+  max-height: calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tighten layout on phones */
+@media (max-width: 520px) {
+  .giftCard {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .giftTitle {
+    font-size: 24px;
+    line-height: 1.12;
+  }
+
+  .giftSub {
+    font-size: 14px;
+  }
+
+  .giftBadge {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .giftSkip {
+    padding: 9px 10px;
+    border-radius: 12px;
+  }
+
+  /* Cards stack cleaner and take full width */
+  .giftHero {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  .giftMiniCard {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .giftQuoteCard {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .giftHint {
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  /* Buttons don’t overflow / look cramped */
+  .giftActions {
+    gap: 8px;
+  }
+
+  .giftBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 14px;
+  }
+
+  .giftActions .giftBtn.ghost {
+    width: 42%;
+  }
+
+  .giftActions .giftBtn.primary {
+    width: 58%;
+  }
+
+  /* Prevent long text from causing horizontal scroll */
+  .giftType,
+  .giftQuoteBody,
+  .giftListText,
+  .giftMiniText {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+/* Reduce motion quirks on some mobile browsers */
+@media (prefers-reduced-motion: reduce) {
+  .giftBloom,
+  .giftDot,
+  .giftCursor {
+    animation: none !important;
+  }
+}
